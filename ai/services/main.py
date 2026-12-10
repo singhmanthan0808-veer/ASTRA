@@ -22,11 +22,9 @@ app.add_middleware(
 
 openai_client = OpenAI(api_key=os.getenv("OPENAI_API_KEY", ""))
 
-
 @app.get("/")
 def root():
     return {"service": "ASTRA AI", "status": "running"}
-
 
 @app.get("/health")
 def health_check():
