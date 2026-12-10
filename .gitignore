@@ -1,0 +1,27 @@
+﻿# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build outputs
+dist/
+build/
+.next/
+.expo/
+out/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
