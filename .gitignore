@@ -25,3 +25,14 @@ out/
 *.log
 .DS_Store
 Thumbs.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Local configuration backups
+/backend/api/prisma.config.ts.backup

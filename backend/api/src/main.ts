@@ -21,7 +21,8 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 3001;
   await app.listen(port);
-  console.log(ASTRA API running on http://localhost:);
-  console.log(OpenAPI docs available at http://localhost:/docs);
+    console.log(`ASTRA API running on http://localhost:${port}`);
+  console.log(`OpenAPI docs available at http://localhost:${port}/docs`);
+
 }
 bootstrap();
