@@ -23,7 +23,7 @@ import { ResetPasswordDto } from './dto/reset-password.dto.js';
 import { PasswordRecoveryService } from './password-recovery.service.js';
 
 @ApiTags('Authentication')
-@Controller('api/v1/auth')
+@Controller({ path: 'auth', version: '1' })
 export class AuthController {
   constructor(
     private readonly auth: AuthService,

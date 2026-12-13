@@ -182,8 +182,14 @@ enum ActivityType {
 
 enum DiagnosticAttemptStatus {
   IN_PROGRESS
+  FOLLOW_UP_IN_PROGRESS
   SUBMITTED
   ANALYZED
+}
+
+enum DiagnosticQuestionStage {
+  CORE
+  FOLLOW_UP
 }
 
 enum CouponDiscountType {
@@ -360,14 +366,17 @@ model DiagnosticSurvey {
 }
 
 model DiagnosticQuestion {
-  id           String             @id @default(uuid()) @db.Uuid
-  surveyId     String             @db.Uuid
+  id           String                  @id @default(uuid()) @db.Uuid
+  surveyId     String                  @db.Uuid
   code         String
   prompt       String
   questionType String
   position     Int
-  isRequired   Boolean            @default(true)
-  survey       DiagnosticSurvey   @relation(fields: [surveyId], references: [id], onDelete: Restrict)
+  isRequired   Boolean                 @default(true)
+  stage        DiagnosticQuestionStage @default(CORE)
+  patternCode  String?
+  isScored     Boolean                 @default(true)
+  survey       DiagnosticSurvey        @relation(fields: [surveyId], references: [id], onDelete: Restrict)
   options      DiagnosticOption[]
   answers      DiagnosticAnswer[]
 
@@ -376,44 +385,54 @@ model DiagnosticQuestion {
 }
 
 model DiagnosticOption {
-  id         String             @id @default(uuid()) @db.Uuid
-  questionId String             @db.Uuid
-  value      String
-  label      String
-  position   Int
-  question   DiagnosticQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  answers    DiagnosticAnswer[]
+  id          String             @id @default(uuid()) @db.Uuid
+  questionId  String             @db.Uuid
+  value       String
+  label       String
+  position    Int
+  scorePoints Int?
+  signalCode  String?
+  question    DiagnosticQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers     DiagnosticAnswer[]
 
   @@unique([questionId, value])
   @@unique([questionId, position])
 }
 
 model DiagnosticSurveyAttempt {
-  id          String                  @id @default(uuid()) @db.Uuid
-  userId      String                  @db.Uuid
-  surveyId    String                  @db.Uuid
-  status      DiagnosticAttemptStatus @default(IN_PROGRESS)
-  startedAt   DateTime                @default(now()) @db.Timestamptz(3)
-  submittedAt DateTime?               @db.Timestamptz(3)
-  analyzedAt  DateTime?               @db.Timestamptz(3)
-  user        User                    @relation(fields: [userId], references: [id], onDelete: Restrict)
-  survey      DiagnosticSurvey        @relation(fields: [surveyId], references: [id], onDelete: Restrict)
-  answers     DiagnosticAnswer[]
-  report      DiagnosticReport?
+  id                    String                  @id @default(uuid()) @db.Uuid
+  userId                String                  @db.Uuid
+  surveyId              String                  @db.Uuid
+  status                DiagnosticAttemptStatus @default(IN_PROGRESS)
+  coreSubmittedAt       DateTime?               @db.Timestamptz(3)
+  selectedFollowUpCode  String?
+  followUpSetVersion    Int?
+  followUpSelectedAt    DateTime?               @db.Timestamptz(3)
+  coreScoringResult     Json?
+  followUpScoringResult Json?
+  startedAt             DateTime                @default(now()) @db.Timestamptz(3)
+  submittedAt           DateTime?               @db.Timestamptz(3)
+  analyzedAt            DateTime?               @db.Timestamptz(3)
+  user                  User                    @relation(fields: [userId], references: [id], onDelete: Restrict)
+  survey                DiagnosticSurvey        @relation(fields: [surveyId], references: [id], onDelete: Restrict)
+  answers               DiagnosticAnswer[]
+  report                DiagnosticReport?
 
   @@index([userId, startedAt])
 }
 
 model DiagnosticAnswer {
-  id         String                  @id @default(uuid()) @db.Uuid
-  attemptId  String                  @db.Uuid
-  questionId String                  @db.Uuid
-  optionId   String?                 @db.Uuid
-  answerText String?
-  answerJson Json?
-  attempt    DiagnosticSurveyAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
-  question   DiagnosticQuestion      @relation(fields: [questionId], references: [id], onDelete: Restrict)
-  option     DiagnosticOption?       @relation(fields: [optionId], references: [id], onDelete: SetNull)
+  id          String                  @id @default(uuid()) @db.Uuid
+  attemptId   String                  @db.Uuid
+  questionId  String                  @db.Uuid
+  optionId    String?                 @db.Uuid
+  answerText  String?
+  answerJson  Json?
+  scorePoints Int?
+  signalCode  String?
+  attempt     DiagnosticSurveyAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question    DiagnosticQuestion      @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  option      DiagnosticOption?       @relation(fields: [optionId], references: [id], onDelete: SetNull)
 
   @@unique([attemptId, questionId])
 }

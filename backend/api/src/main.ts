@@ -1,27 +1,109 @@
-import { ValidationPipe } from '@nestjs/common';
+import {
+  Logger,
+  RequestMethod,
+  ValidationPipe,
+  VersioningType,
+} from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import { AppModule } from './app.module.js';
-async function bootstrap() {
+
+async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
+  const logger = new Logger('Bootstrap');
 
-  app.enableCors({ origin: true, credentials: true });
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true, forbidNonWhitelisted: true }));
+  // Preserve the existing root health endpoint.
+  app.setGlobalPrefix('api', {
+    exclude: [
+      {
+        path: '/',
+        method: RequestMethod.GET,
+      },
+    ],
+  });
 
-  const config = new DocumentBuilder()
+  // Produces routes such as /api/v1/auth/login.
+  app.enableVersioning({
+    type: VersioningType.URI,
+    prefix: 'v',
+  });
+
+  // Use configured origins in production.
+  const configuredOrigins = (
+    process.env.CORS_ORIGINS ?? ''
+  )
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  const corsOrigin: boolean | string[] =
+    configuredOrigins.length > 0
+      ? configuredOrigins
+      : process.env.NODE_ENV === 'production'
+        ? []
+        : true;
+
+  app.enableCors({
+    origin: corsOrigin,
+    credentials: true,
+  });
+
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+      forbidUnknownValues: true,
+      validationError: {
+        target: false,
+        value: false,
+      },
+    }),
+  );
+
+  const swaggerConfig = new DocumentBuilder()
     .setTitle('ASTRA API')
-    .setDescription('Core REST API for ASTRA Web and Mobile applications')
-    .setVersion('1.0')
-    .addBearerAuth()
+    .setDescription(
+      'Versioned REST API for ASTRA Web, Mobile and Admin applications.',
+    )
+    .setVersion('1.0.0')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+      'bearer',
+    )
+    .addTag('Authentication', 'Registration, login and account security')
     .build();
 
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('docs', app, document);
+  const document = SwaggerModule.createDocument(
+    app,
+    swaggerConfig,
+    {
+      deepScanRoutes: true,
+    },
+  );
 
-  const port = process.env.PORT ?? 3001;
+  SwaggerModule.setup('docs', app, document, {
+    swaggerOptions: {
+      persistAuthorization: true,
+      displayRequestDuration: true,
+    },
+  });
+
+  app.enableShutdownHooks();
+
+  const port = Number(process.env.PORT ?? 3001);
+
   await app.listen(port);
-    console.log(`ASTRA API running on http://localhost:${port}`);
-  console.log(`OpenAPI docs available at http://localhost:${port}/docs`);
 
+  logger.log(`ASTRA API running on http://localhost:${port}`);
+  logger.log(`OpenAPI documentation: http://localhost:${port}/docs`);
 }
-bootstrap();
+
+bootstrap().catch((error: unknown) => {
+  console.error('ASTRA API bootstrap failed:', error);
+  process.exitCode = 1;
+});
