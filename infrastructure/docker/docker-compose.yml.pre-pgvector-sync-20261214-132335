@@ -1,0 +1,25 @@
+services:
+  postgres:
+    image: astra-postgres:18.7-alpine3.25-pgvector-0.8.7
+    build:
+      context: .
+      dockerfile: Dockerfile.pgvector-phase08-20261214-102539
+    container_name: astra-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: astra
+      POSTGRES_PASSWORD: astra_password
+      POSTGRES_DB: astra_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U astra -d astra_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:

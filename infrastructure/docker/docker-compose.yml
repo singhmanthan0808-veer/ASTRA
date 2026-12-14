@@ -1,6 +1,7 @@
-﻿services:
+name: astra-pgvector
+services:
   postgres:
-    image: postgres:18-alpine
+    image: pgvector/pgvector:1.0.0-pg18-bookworm
     container_name: astra-postgres
     restart: unless-stopped
     environment:
@@ -20,3 +21,5 @@
 
 volumes:
   postgres_data:
+    external: true
+    name: docker_postgres_pgvector_final_20261214-122856

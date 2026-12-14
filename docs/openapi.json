@@ -1206,7 +1206,7 @@
                                                                                                                           ]
                                                                                                            }
                                                                                                        ],
-                                                                                          "summary":  "Append a user message to an AI conversation",
+                                                                                          "summary":  "Send a user message and receive an AI-generated response",
                                                                                           "tags":  [
                                                                                                        "AI Conversations \u0026 Usage (M07)"
                                                                                                    ]
@@ -1257,6 +1257,205 @@
                                                              "summary":  "Get platform-wide AI usage (Super Admin)",
                                                              "tags":  [
                                                                           "AI Conversations \u0026 Usage (M07)"
+                                                                      ]
+                                                         }
+                                             },
+                  "/api/v1/ai/rag/documents":  {
+                                                   "post":  {
+                                                                "operationId":  "RagController_upsertDocument_v1",
+                                                                "parameters":  [
+
+                                                                               ],
+                                                                "requestBody":  {
+                                                                                    "required":  true,
+                                                                                    "content":  {
+                                                                                                    "application/json":  {
+                                                                                                                             "schema":  {
+                                                                                                                                            "$ref":  "#/components/schemas/RagDocumentUpsertDto"
+                                                                                                                                        }
+                                                                                                                         }
+                                                                                                }
+                                                                                },
+                                                                "responses":  {
+                                                                                  "201":  {
+                                                                                              "description":  ""
+                                                                                          }
+                                                                              },
+                                                                "security":  [
+                                                                                 {
+                                                                                     "bearer":  [
+
+                                                                                                ]
+                                                                                 }
+                                                                             ],
+                                                                "summary":  "Index a document for the authenticated user",
+                                                                "tags":  [
+                                                                             "AI Retrieval-Augmented Generation (RAG)"
+                                                                         ]
+                                                            }
+                                               },
+                  "/api/v1/ai/rag/documents/{sourceType}/{sourceId}":  {
+                                                                           "delete":  {
+                                                                                          "operationId":  "RagController_deleteDocument_v1",
+                                                                                          "parameters":  [
+                                                                                                             {
+                                                                                                                 "name":  "sourceType",
+                                                                                                                 "required":  true,
+                                                                                                                 "in":  "path",
+                                                                                                                 "schema":  {
+                                                                                                                                "type":  "string"
+                                                                                                                            }
+                                                                                                             },
+                                                                                                             {
+                                                                                                                 "name":  "sourceId",
+                                                                                                                 "required":  true,
+                                                                                                                 "in":  "path",
+                                                                                                                 "schema":  {
+                                                                                                                                "type":  "string"
+                                                                                                                            }
+                                                                                                             }
+                                                                                                         ],
+                                                                                          "responses":  {
+                                                                                                            "200":  {
+                                                                                                                        "description":  ""
+                                                                                                                    }
+                                                                                                        },
+                                                                                          "security":  [
+                                                                                                           {
+                                                                                                               "bearer":  [
+
+                                                                                                                          ]
+                                                                                                           }
+                                                                                                       ],
+                                                                                          "summary":  "Delete an indexed document belonging to the authenticated user",
+                                                                                          "tags":  [
+                                                                                                       "AI Retrieval-Augmented Generation (RAG)"
+                                                                                                   ]
+                                                                                      }
+                                                                       },
+                  "/api/v1/ai/rag/search":  {
+                                                "post":  {
+                                                             "operationId":  "RagController_search_v1",
+                                                             "parameters":  [
+
+                                                                            ],
+                                                             "requestBody":  {
+                                                                                 "required":  true,
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/RagSearchDto"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             }
+                                                                             },
+                                                             "responses":  {
+                                                                               "201":  {
+                                                                                           "description":  ""
+                                                                                       }
+                                                                           },
+                                                             "security":  [
+                                                                              {
+                                                                                  "bearer":  [
+
+                                                                                             ]
+                                                                              }
+                                                                          ],
+                                                             "summary":  "Search the authenticated user knowledge base",
+                                                             "tags":  [
+                                                                          "AI Retrieval-Augmented Generation (RAG)"
+                                                                      ]
+                                                         }
+                                            },
+                  "/api/v1/ai/rag/answer":  {
+                                                "post":  {
+                                                             "operationId":  "RagController_answer_v1",
+                                                             "parameters":  [
+
+                                                                            ],
+                                                             "requestBody":  {
+                                                                                 "required":  true,
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/RagSearchDto"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             }
+                                                                             },
+                                                             "responses":  {
+                                                                               "201":  {
+                                                                                           "description":  ""
+                                                                                       }
+                                                                           },
+                                                             "security":  [
+                                                                              {
+                                                                                  "bearer":  [
+
+                                                                                             ]
+                                                                              }
+                                                                          ],
+                                                             "summary":  "Generate a grounded answer from the authenticated user knowledge base",
+                                                             "tags":  [
+                                                                          "AI Retrieval-Augmented Generation (RAG)"
+                                                                      ]
+                                                         }
+                                            },
+                  "/api/v1/ai/rag/feedback":  {
+                                                  "post":  {
+                                                               "operationId":  "RagController_feedback_v1",
+                                                               "parameters":  [
+
+                                                                              ],
+                                                               "requestBody":  {
+                                                                                   "required":  true,
+                                                                                   "content":  {
+                                                                                                   "application/json":  {
+                                                                                                                            "schema":  {
+                                                                                                                                           "$ref":  "#/components/schemas/RagFeedbackDto"
+                                                                                                                                       }
+                                                                                                                        }
+                                                                                               }
+                                                                               },
+                                                               "responses":  {
+                                                                                 "201":  {
+                                                                                             "description":  ""
+                                                                                         }
+                                                                             },
+                                                               "security":  [
+                                                                                {
+                                                                                    "bearer":  [
+
+                                                                                               ]
+                                                                                }
+                                                                            ],
+                                                               "summary":  "Submit feedback for an authenticated user RAG response",
+                                                               "tags":  [
+                                                                            "AI Retrieval-Augmented Generation (RAG)"
+                                                                        ]
+                                                           }
+                                              },
+                  "/api/v1/ai/rag/metrics":  {
+                                                 "get":  {
+                                                             "operationId":  "RagController_metrics_v1",
+                                                             "parameters":  [
+
+                                                                            ],
+                                                             "responses":  {
+                                                                               "200":  {
+                                                                                           "description":  ""
+                                                                                       }
+                                                                           },
+                                                             "security":  [
+                                                                              {
+                                                                                  "bearer":  [
+
+                                                                                             ]
+                                                                              }
+                                                                          ],
+                                                             "summary":  "Get aggregate RAG quality metrics (Super Admin)",
+                                                             "tags":  [
+                                                                          "AI Retrieval-Augmented Generation (RAG)"
                                                                       ]
                                                          }
                                              },
@@ -3289,12 +3488,130 @@
                                                                                                      "example":  "Explain self-attention in simple terms with a Python example.",
                                                                                                      "minLength":  1,
                                                                                                      "maxLength":  15000
-                                                                                                 }
+                                                                                                 },
+                                                                                     "promptKey":  {
+                                                                                                       "type":  "string",
+                                                                                                       "enum":  [
+                                                                                                                    "STUDY_BUDDY",
+                                                                                                                    "DOUBT_SOLVER",
+                                                                                                                    "QUIZ_GENERATOR",
+                                                                                                                    "STUDY_PLANNER",
+                                                                                                                    "CODE_EVALUATOR",
+                                                                                                                    "CAREER_ANALYZER"
+                                                                                                                ],
+                                                                                                       "default":  "STUDY_BUDDY"
+                                                                                                   }
                                                                                  },
                                                                   "required":  [
                                                                                    "content"
                                                                                ]
                                                               },
+                                       "RagDocumentUpsertDto":  {
+                                                                    "type":  "object",
+                                                                    "properties":  {
+                                                                                       "source_type":  {
+                                                                                                           "type":  "string",
+                                                                                                           "enum":  [
+                                                                                                                        "COURSE",
+                                                                                                                        "LESSON",
+                                                                                                                        "PROJECT",
+                                                                                                                        "DOCUMENT",
+                                                                                                                        "NOTE",
+                                                                                                                        "ASSESSMENT"
+                                                                                                                    ]
+                                                                                                       },
+                                                                                       "source_id":  {
+                                                                                                         "type":  "string",
+                                                                                                         "maxLength":  120
+                                                                                                     },
+                                                                                       "title":  {
+                                                                                                     "type":  "string",
+                                                                                                     "maxLength":  300
+                                                                                                 },
+                                                                                       "content":  {
+                                                                                                       "type":  "string",
+                                                                                                       "maxLength":  50000
+                                                                                                   },
+                                                                                       "metadata":  {
+                                                                                                        "type":  "object"
+                                                                                                    }
+                                                                                   },
+                                                                    "required":  [
+                                                                                     "source_type",
+                                                                                     "source_id",
+                                                                                     "title",
+                                                                                     "content"
+                                                                                 ]
+                                                                },
+                                       "RagSearchDto":  {
+                                                            "type":  "object",
+                                                            "properties":  {
+                                                                               "query":  {
+                                                                                             "type":  "string",
+                                                                                             "minLength":  2,
+                                                                                             "maxLength":  2000
+                                                                                         },
+                                                                               "limit":  {
+                                                                                             "type":  "number",
+                                                                                             "minimum":  1,
+                                                                                             "maximum":  10,
+                                                                                             "default":  5
+                                                                                         },
+                                                                               "source_type":  {
+                                                                                                   "type":  "string",
+                                                                                                   "enum":  [
+                                                                                                                "COURSE",
+                                                                                                                "LESSON",
+                                                                                                                "PROJECT",
+                                                                                                                "DOCUMENT",
+                                                                                                                "NOTE",
+                                                                                                                "ASSESSMENT"
+                                                                                                            ]
+                                                                                               },
+                                                                               "min_similarity":  {
+                                                                                                      "type":  "number",
+                                                                                                      "minimum":  -1,
+                                                                                                      "maximum":  1,
+                                                                                                      "default":  0.3
+                                                                                                  }
+                                                                           },
+                                                            "required":  [
+                                                                             "query"
+                                                                         ]
+                                                        },
+                                       "RagFeedbackDto":  {
+                                                              "type":  "object",
+                                                              "properties":  {
+                                                                                 "query_log_id":  {
+                                                                                                      "type":  "string",
+                                                                                                      "format":  "uuid"
+                                                                                                  },
+                                                                                 "rating":  {
+                                                                                                "type":  "number",
+                                                                                                "minimum":  1,
+                                                                                                "maximum":  5
+                                                                                            },
+                                                                                 "category":  {
+                                                                                                  "type":  "string",
+                                                                                                  "enum":  [
+                                                                                                               "ACCURATE",
+                                                                                                               "INACCURATE",
+                                                                                                               "INCOMPLETE",
+                                                                                                               "IRRELEVANT",
+                                                                                                               "OTHER"
+                                                                                                           ],
+                                                                                                  "default":  "OTHER"
+                                                                                              },
+                                                                                 "comment":  {
+                                                                                                 "type":  "string",
+                                                                                                 "maxLength":  1000
+                                                                                             }
+                                                                             },
+                                                              "required":  [
+                                                                               "query_log_id",
+                                                                               "rating"
+                                                                           ]
+                                                          },
                                        "CreateLearningGoalDto":  {
                                                                      "type":  "object",
                                                                      "properties":  {

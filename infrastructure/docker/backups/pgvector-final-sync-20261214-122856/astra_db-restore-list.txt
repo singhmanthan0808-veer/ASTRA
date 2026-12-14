@@ -1,0 +1,518 @@
+;
+; Archive created at 2026-12-14 06:58:57 UTC
+;     dbname: astra_db
+;     TOC Entries: 507
+;     Compression: gzip
+;     Dump Version: 1.16-0
+;     Format: CUSTOM
+;     Integer: 4 bytes
+;     Offset: 8 bytes
+;     Dumped from database version: 18.7
+;     Dumped by pg_dump version: 18.7
+;
+;
+; Selected TOC Entries:
+;
+1013; 1247 16642 TYPE public ActivityType astra
+968; 1247 16492 TYPE public AiMessageRole astra
+1001; 1247 16606 TYPE public AnalysisStatus astra
+962; 1247 16466 TYPE public AssessmentType astra
+965; 1247 16480 TYPE public AttemptStatus astra
+1019; 1247 16662 TYPE public CouponDiscountType astra
+959; 1247 16458 TYPE public CourseStatus astra
+1016; 1247 16654 TYPE public DiagnosticAttemptStatus astra
+1283; 1247 32913 TYPE public DiagnosticQuestionStage astra
+956; 1247 16450 TYPE public EnrollmentStatus astra
+980; 1247 16528 TYPE public EntitlementScope astra
+983; 1247 16540 TYPE public EntitlementSource astra
+977; 1247 16520 TYPE public EntitlementStatus astra
+941; 1247 16407 TYPE public GlobalRole astra
+944; 1247 16416 TYPE public InstitutionRole astra
+953; 1247 16440 TYPE public LessonType astra
+1004; 1247 16616 TYPE public NotificationChannel astra
+992; 1247 16574 TYPE public PaymentStatus astra
+986; 1247 16552 TYPE public ProductType astra
+998; 1247 16598 TYPE public ProjectSubmissionStatus astra
+989; 1247 16560 TYPE public PurchaseStatus astra
+1022; 1247 16668 TYPE public ReferralStatus astra
+995; 1247 16588 TYPE public RefundStatus astra
+950; 1247 16432 TYPE public SkillLevel astra
+971; 1247 16500 TYPE public SubscriptionDuration astra
+974; 1247 16508 TYPE public SubscriptionStatus astra
+1007; 1247 16624 TYPE public TicketStatus astra
+1010; 1247 16634 TYPE public TokenPlatform astra
+947; 1247 16424 TYPE public UserStatus astra
+265; 1259 17291 TABLE public AiConversation astra
+266; 1259 17305 TABLE public AiMessage astra
+269; 1259 17356 TABLE public AiModelConfiguration astra
+270; 1259 17372 TABLE public AiPromptTemplate astra
+268; 1259 17340 TABLE public AiRecommendation astra
+267; 1259 17322 TABLE public AiUsageLog astra
+242; 1259 16986 TABLE public Assessment astra
+246; 1259 17039 TABLE public AssessmentAttempt astra
+248; 1259 17061 TABLE public AssessmentResult astra
+304; 1259 17841 TABLE public AuditLog astra
+258; 1259 17204 TABLE public Badge astra
+234; 1259 16866 TABLE public Category astra
+241; 1259 16973 TABLE public Certificate astra
+260; 1259 17227 TABLE public Challenge astra
+293; 1259 17701 TABLE public Coupon astra
+294; 1259 17714 TABLE public CouponRedemption astra
+235; 1259 16876 TABLE public Course astra
+236; 1259 16902 TABLE public CourseModule astra
+299; 1259 17777 TABLE public DeviceToken astra
+231; 1259 16827 TABLE public DiagnosticAnswer astra
+229; 1259 16803 TABLE public DiagnosticOption astra
+228; 1259 16788 TABLE public DiagnosticQuestion astra
+232; 1259 16837 TABLE public DiagnosticReport astra
+227; 1259 16773 TABLE public DiagnosticSurvey astra
+230; 1259 16815 TABLE public DiagnosticSurveyAttempt astra
+222; 1259 16709 TABLE public EmailVerificationToken astra
+239; 1259 16941 TABLE public Enrollment astra
+292; 1259 17685 TABLE public Entitlement astra
+282; 1259 17531 TABLE public GitHubProfileAnalysis astra
+295; 1259 17725 TABLE public Institution astra
+296; 1259 17737 TABLE public InstitutionMember astra
+262; 1259 17253 TABLE public LearningActivity astra
+233; 1259 16849 TABLE public LearningGoal astra
+251; 1259 17104 TABLE public LearningPath astra
+252; 1259 17116 TABLE public LearningPathCourse astra
+254; 1259 17139 TABLE public LearningRecommendation astra
+238; 1259 16929 TABLE public LearningResource astra
+237; 1259 16913 TABLE public Lesson astra
+240; 1259 16955 TABLE public LessonProgress astra
+281; 1259 17519 TABLE public LinkedInAnalysis astra
+305; 1259 17853 TABLE public MediaFile astra
+297; 1259 17751 TABLE public Notification astra
+298; 1259 17765 TABLE public NotificationDelivery astra
+223; 1259 16722 TABLE public PasswordResetToken astra
+288; 1259 17624 TABLE public Payment astra
+289; 1259 17643 TABLE public PaymentWebhookEvent astra
+276; 1259 17460 TABLE public Portfolio astra
+277; 1259 17473 TABLE public PortfolioProject astra
+283; 1259 17544 TABLE public Product astra
+284; 1259 17563 TABLE public ProductCourse astra
+278; 1259 17482 TABLE public ProfessionalProfile astra
+271; 1259 17387 TABLE public Project astra
+274; 1259 17433 TABLE public ProjectAnalysis astra
+275; 1259 17447 TABLE public ProjectAnalysisFinding astra
+273; 1259 17418 TABLE public ProjectEvaluation astra
+272; 1259 17404 TABLE public ProjectSubmission astra
+286; 1259 17588 TABLE public Purchase astra
+287; 1259 17609 TABLE public PurchaseItem astra
+244; 1259 17011 TABLE public Question astra
+243; 1259 17002 TABLE public QuestionBankCategory astra
+245; 1259 17025 TABLE public QuestionOption astra
+302; 1259 17818 TABLE public Referral astra
+303; 1259 17830 TABLE public ReferralReward astra
+221; 1259 16696 TABLE public RefreshToken astra
+290; 1259 17657 TABLE public Refund astra
+279; 1259 17492 TABLE public Resume astra
+280; 1259 17506 TABLE public ResumeAnalysis astra
+255; 1259 17157 TABLE public RevisionItem astra
+249; 1259 17076 TABLE public SkillMastery astra
+250; 1259 17089 TABLE public SkillMasteryHistory astra
+247; 1259 17051 TABLE public StudentAnswer astra
+226; 1259 16764 TABLE public StudentIntelligence astra
+225; 1259 16748 TABLE public StudentProfile astra
+291; 1259 17673 TABLE public Subscription astra
+285; 1259 17571 TABLE public SubscriptionPlan astra
+301; 1259 17805 TABLE public SupportMessage astra
+300; 1259 17789 TABLE public SupportTicket astra
+220; 1259 16677 TABLE public User astra
+259; 1259 17217 TABLE public UserBadge astra
+261; 1259 17241 TABLE public UserChallenge astra
+224; 1259 16735 TABLE public UserConsent astra
+263; 1259 17265 TABLE public UserDailyActivity astra
+256; 1259 17173 TABLE public UserGamification astra
+253; 1259 17125 TABLE public UserLearningPath astra
+264; 1259 17279 TABLE public UserStatisticsSnapshot astra
+257; 1259 17190 TABLE public XpTransaction astra
+219; 1259 16392 TABLE public _prisma_migrations astra
+4470; 0 17291 TABLE DATA public AiConversation astra
+4471; 0 17305 TABLE DATA public AiMessage astra
+4474; 0 17356 TABLE DATA public AiModelConfiguration astra
+4475; 0 17372 TABLE DATA public AiPromptTemplate astra
+4473; 0 17340 TABLE DATA public AiRecommendation astra
+4472; 0 17322 TABLE DATA public AiUsageLog astra
+4447; 0 16986 TABLE DATA public Assessment astra
+4451; 0 17039 TABLE DATA public AssessmentAttempt astra
+4453; 0 17061 TABLE DATA public AssessmentResult astra
+4509; 0 17841 TABLE DATA public AuditLog astra
+4463; 0 17204 TABLE DATA public Badge astra
+4439; 0 16866 TABLE DATA public Category astra
+4446; 0 16973 TABLE DATA public Certificate astra
+4465; 0 17227 TABLE DATA public Challenge astra
+4498; 0 17701 TABLE DATA public Coupon astra
+4499; 0 17714 TABLE DATA public CouponRedemption astra
+4440; 0 16876 TABLE DATA public Course astra
+4441; 0 16902 TABLE DATA public CourseModule astra
+4504; 0 17777 TABLE DATA public DeviceToken astra
+4436; 0 16827 TABLE DATA public DiagnosticAnswer astra
+4434; 0 16803 TABLE DATA public DiagnosticOption astra
+4433; 0 16788 TABLE DATA public DiagnosticQuestion astra
+4437; 0 16837 TABLE DATA public DiagnosticReport astra
+4432; 0 16773 TABLE DATA public DiagnosticSurvey astra
+4435; 0 16815 TABLE DATA public DiagnosticSurveyAttempt astra
+4427; 0 16709 TABLE DATA public EmailVerificationToken astra
+4444; 0 16941 TABLE DATA public Enrollment astra
+4497; 0 17685 TABLE DATA public Entitlement astra
+4487; 0 17531 TABLE DATA public GitHubProfileAnalysis astra
+4500; 0 17725 TABLE DATA public Institution astra
+4501; 0 17737 TABLE DATA public InstitutionMember astra
+4467; 0 17253 TABLE DATA public LearningActivity astra
+4438; 0 16849 TABLE DATA public LearningGoal astra
+4456; 0 17104 TABLE DATA public LearningPath astra
+4457; 0 17116 TABLE DATA public LearningPathCourse astra
+4459; 0 17139 TABLE DATA public LearningRecommendation astra
+4443; 0 16929 TABLE DATA public LearningResource astra
+4442; 0 16913 TABLE DATA public Lesson astra
+4445; 0 16955 TABLE DATA public LessonProgress astra
+4486; 0 17519 TABLE DATA public LinkedInAnalysis astra
+4510; 0 17853 TABLE DATA public MediaFile astra
+4502; 0 17751 TABLE DATA public Notification astra
+4503; 0 17765 TABLE DATA public NotificationDelivery astra
+4428; 0 16722 TABLE DATA public PasswordResetToken astra
+4493; 0 17624 TABLE DATA public Payment astra
+4494; 0 17643 TABLE DATA public PaymentWebhookEvent astra
+4481; 0 17460 TABLE DATA public Portfolio astra
+4482; 0 17473 TABLE DATA public PortfolioProject astra
+4488; 0 17544 TABLE DATA public Product astra
+4489; 0 17563 TABLE DATA public ProductCourse astra
+4483; 0 17482 TABLE DATA public ProfessionalProfile astra
+4476; 0 17387 TABLE DATA public Project astra
+4479; 0 17433 TABLE DATA public ProjectAnalysis astra
+4480; 0 17447 TABLE DATA public ProjectAnalysisFinding astra
+4478; 0 17418 TABLE DATA public ProjectEvaluation astra
+4477; 0 17404 TABLE DATA public ProjectSubmission astra
+4491; 0 17588 TABLE DATA public Purchase astra
+4492; 0 17609 TABLE DATA public PurchaseItem astra
+4449; 0 17011 TABLE DATA public Question astra
+4448; 0 17002 TABLE DATA public QuestionBankCategory astra
+4450; 0 17025 TABLE DATA public QuestionOption astra
+4507; 0 17818 TABLE DATA public Referral astra
+4508; 0 17830 TABLE DATA public ReferralReward astra
+4426; 0 16696 TABLE DATA public RefreshToken astra
+4495; 0 17657 TABLE DATA public Refund astra
+4484; 0 17492 TABLE DATA public Resume astra
+4485; 0 17506 TABLE DATA public ResumeAnalysis astra
+4460; 0 17157 TABLE DATA public RevisionItem astra
+4454; 0 17076 TABLE DATA public SkillMastery astra
+4455; 0 17089 TABLE DATA public SkillMasteryHistory astra
+4452; 0 17051 TABLE DATA public StudentAnswer astra
+4431; 0 16764 TABLE DATA public StudentIntelligence astra
+4430; 0 16748 TABLE DATA public StudentProfile astra
+4496; 0 17673 TABLE DATA public Subscription astra
+4490; 0 17571 TABLE DATA public SubscriptionPlan astra
+4506; 0 17805 TABLE DATA public SupportMessage astra
+4505; 0 17789 TABLE DATA public SupportTicket astra
+4425; 0 16677 TABLE DATA public User astra
+4464; 0 17217 TABLE DATA public UserBadge astra
+4466; 0 17241 TABLE DATA public UserChallenge astra
+4429; 0 16735 TABLE DATA public UserConsent astra
+4468; 0 17265 TABLE DATA public UserDailyActivity astra
+4461; 0 17173 TABLE DATA public UserGamification astra
+4458; 0 17125 TABLE DATA public UserLearningPath astra
+4469; 0 17279 TABLE DATA public UserStatisticsSnapshot astra
+4462; 0 17190 TABLE DATA public XpTransaction astra
+4424; 0 16392 TABLE DATA public _prisma_migrations astra
+4046; 2606 17304 CONSTRAINT public AiConversation AiConversation_pkey astra
+4050; 2606 17321 CONSTRAINT public AiMessage AiMessage_pkey astra
+4059; 2606 17371 CONSTRAINT public AiModelConfiguration AiModelConfiguration_pkey astra
+4062; 2606 17386 CONSTRAINT public AiPromptTemplate AiPromptTemplate_pkey astra
+4055; 2606 17355 CONSTRAINT public AiRecommendation AiRecommendation_pkey astra
+4052; 2606 17339 CONSTRAINT public AiUsageLog AiUsageLog_pkey astra
+3987; 2606 17050 CONSTRAINT public AssessmentAttempt AssessmentAttempt_pkey astra
+3994; 2606 17075 CONSTRAINT public AssessmentResult AssessmentResult_pkey astra
+3974; 2606 17001 CONSTRAINT public Assessment Assessment_pkey astra
+4171; 2606 17852 CONSTRAINT public AuditLog AuditLog_pkey astra
+4027; 2606 17216 CONSTRAINT public Badge Badge_pkey astra
+3945; 2606 16875 CONSTRAINT public Category Category_pkey astra
+3969; 2606 16985 CONSTRAINT public Certificate Certificate_pkey astra
+4032; 2606 17240 CONSTRAINT public Challenge Challenge_pkey astra
+4138; 2606 17724 CONSTRAINT public CouponRedemption CouponRedemption_pkey astra
+4135; 2606 17713 CONSTRAINT public Coupon Coupon_pkey astra
+3953; 2606 16912 CONSTRAINT public CourseModule CourseModule_pkey astra
+3949; 2606 16901 CONSTRAINT public Course Course_pkey astra
+4154; 2606 17788 CONSTRAINT public DeviceToken DeviceToken_pkey astra
+3936; 2606 16836 CONSTRAINT public DiagnosticAnswer DiagnosticAnswer_pkey astra
+3928; 2606 16814 CONSTRAINT public DiagnosticOption DiagnosticOption_pkey astra
+3924; 2606 16802 CONSTRAINT public DiagnosticQuestion DiagnosticQuestion_pkey astra
+3939; 2606 16848 CONSTRAINT public DiagnosticReport DiagnosticReport_pkey astra
+3932; 2606 16826 CONSTRAINT public DiagnosticSurveyAttempt DiagnosticSurveyAttempt_pkey astra
+3922; 2606 16787 CONSTRAINT public DiagnosticSurvey DiagnosticSurvey_pkey astra
+3904; 2606 16721 CONSTRAINT public EmailVerificationToken EmailVerificationToken_pkey astra
+3960; 2606 16954 CONSTRAINT public Enrollment Enrollment_pkey astra
+4130; 2606 17700 CONSTRAINT public Entitlement Entitlement_pkey astra
+4097; 2606 17543 CONSTRAINT public GitHubProfileAnalysis GitHubProfileAnalysis_pkey astra
+4145; 2606 17750 CONSTRAINT public InstitutionMember InstitutionMember_pkey astra
+4142; 2606 17736 CONSTRAINT public Institution Institution_pkey astra
+4037; 2606 17264 CONSTRAINT public LearningActivity LearningActivity_pkey astra
+3941; 2606 16865 CONSTRAINT public LearningGoal LearningGoal_pkey astra
+4008; 2606 17124 CONSTRAINT public LearningPathCourse LearningPathCourse_pkey astra
+4003; 2606 17115 CONSTRAINT public LearningPath LearningPath_pkey astra
+4013; 2606 17156 CONSTRAINT public LearningRecommendation LearningRecommendation_pkey astra
+3958; 2606 16940 CONSTRAINT public LearningResource LearningResource_pkey astra
+3964; 2606 16972 CONSTRAINT public LessonProgress LessonProgress_pkey astra
+3956; 2606 16928 CONSTRAINT public Lesson Lesson_pkey astra
+4094; 2606 17530 CONSTRAINT public LinkedInAnalysis LinkedInAnalysis_pkey astra
+4174; 2606 17870 CONSTRAINT public MediaFile MediaFile_pkey astra
+4152; 2606 17776 CONSTRAINT public NotificationDelivery NotificationDelivery_pkey astra
+4148; 2606 17764 CONSTRAINT public Notification Notification_pkey astra
+3908; 2606 16734 CONSTRAINT public PasswordResetToken PasswordResetToken_pkey astra
+4120; 2606 17656 CONSTRAINT public PaymentWebhookEvent PaymentWebhookEvent_pkey astra
+4115; 2606 17642 CONSTRAINT public Payment Payment_pkey astra
+4083; 2606 17481 CONSTRAINT public PortfolioProject PortfolioProject_pkey astra
+4079; 2606 17472 CONSTRAINT public Portfolio Portfolio_pkey astra
+4103; 2606 17570 CONSTRAINT public ProductCourse ProductCourse_pkey astra
+4100; 2606 17562 CONSTRAINT public Product Product_pkey astra
+4087; 2606 17491 CONSTRAINT public ProfessionalProfile ProfessionalProfile_pkey astra
+4077; 2606 17459 CONSTRAINT public ProjectAnalysisFinding ProjectAnalysisFinding_pkey astra
+4073; 2606 17446 CONSTRAINT public ProjectAnalysis ProjectAnalysis_pkey astra
+4070; 2606 17432 CONSTRAINT public ProjectEvaluation ProjectEvaluation_pkey astra
+4067; 2606 17417 CONSTRAINT public ProjectSubmission ProjectSubmission_pkey astra
+4064; 2606 17403 CONSTRAINT public Project Project_pkey astra
+4112; 2606 17623 CONSTRAINT public PurchaseItem PurchaseItem_pkey astra
+4109; 2606 17608 CONSTRAINT public Purchase Purchase_pkey astra
+3977; 2606 17010 CONSTRAINT public QuestionBankCategory QuestionBankCategory_pkey astra
+3983; 2606 17038 CONSTRAINT public QuestionOption QuestionOption_pkey astra
+3980; 2606 17024 CONSTRAINT public Question Question_pkey astra
+4166; 2606 17840 CONSTRAINT public ReferralReward ReferralReward_pkey astra
+4163; 2606 17829 CONSTRAINT public Referral Referral_pkey astra
+3900; 2606 16708 CONSTRAINT public RefreshToken RefreshToken_pkey astra
+4124; 2606 17672 CONSTRAINT public Refund Refund_pkey astra
+4092; 2606 17518 CONSTRAINT public ResumeAnalysis ResumeAnalysis_pkey astra
+4090; 2606 17505 CONSTRAINT public Resume Resume_pkey astra
+4016; 2606 17172 CONSTRAINT public RevisionItem RevisionItem_pkey astra
+3999; 2606 17103 CONSTRAINT public SkillMasteryHistory SkillMasteryHistory_pkey astra
+3996; 2606 17088 CONSTRAINT public SkillMastery SkillMastery_pkey astra
+3991; 2606 17060 CONSTRAINT public StudentAnswer StudentAnswer_pkey astra
+3918; 2606 16772 CONSTRAINT public StudentIntelligence StudentIntelligence_pkey astra
+3915; 2606 16763 CONSTRAINT public StudentProfile StudentProfile_pkey astra
+4107; 2606 17587 CONSTRAINT public SubscriptionPlan SubscriptionPlan_pkey astra
+4127; 2606 17684 CONSTRAINT public Subscription Subscription_pkey astra
+4160; 2606 17817 CONSTRAINT public SupportMessage SupportMessage_pkey astra
+4157; 2606 17804 CONSTRAINT public SupportTicket SupportTicket_pkey astra
+4029; 2606 17226 CONSTRAINT public UserBadge UserBadge_pkey astra
+4034; 2606 17252 CONSTRAINT public UserChallenge UserChallenge_pkey astra
+3912; 2606 16747 CONSTRAINT public UserConsent UserConsent_pkey astra
+4040; 2606 17278 CONSTRAINT public UserDailyActivity UserDailyActivity_pkey astra
+4019; 2606 17189 CONSTRAINT public UserGamification UserGamification_pkey astra
+4010; 2606 17138 CONSTRAINT public UserLearningPath UserLearningPath_pkey astra
+4043; 2606 17290 CONSTRAINT public UserStatisticsSnapshot UserStatisticsSnapshot_pkey astra
+3895; 2606 16695 CONSTRAINT public User User_pkey astra
+4023; 2606 17203 CONSTRAINT public XpTransaction XpTransaction_pkey astra
+3891; 2606 16405 CONSTRAINT public _prisma_migrations _prisma_migrations_pkey astra
+4047; 1259 17934 INDEX public AiConversation_userId_updatedAt_idx astra
+4048; 1259 17935 INDEX public AiMessage_conversationId_createdAt_idx astra
+4057; 1259 17938 INDEX public AiModelConfiguration_featureCode_isActive_idx astra
+4060; 1259 17939 INDEX public AiPromptTemplate_key_version_key astra
+4056; 1259 17937 INDEX public AiRecommendation_userId_isDismissed_createdAt_idx astra
+4053; 1259 17936 INDEX public AiUsageLog_userId_createdAt_idx astra
+3988; 1259 17913 INDEX public AssessmentAttempt_userId_assessmentId_status_idx astra
+3992; 1259 17915 INDEX public AssessmentResult_attemptId_key astra
+3972; 1259 17907 INDEX public Assessment_courseId_isPublished_idx astra
+4168; 1259 17980 INDEX public AuditLog_actorId_createdAt_idx astra
+4169; 1259 17979 INDEX public AuditLog_entityType_entityId_createdAt_idx astra
+4025; 1259 17928 INDEX public Badge_code_key astra
+3943; 1259 17894 INDEX public Category_name_key astra
+3946; 1259 17895 INDEX public Category_slug_key astra
+3967; 1259 17904 INDEX public Certificate_certificateCode_key astra
+3970; 1259 17906 INDEX public Certificate_userId_courseId_key astra
+3971; 1259 17905 INDEX public Certificate_userId_idx astra
+4136; 1259 17968 INDEX public CouponRedemption_couponId_purchaseId_key astra
+4139; 1259 17967 INDEX public CouponRedemption_purchaseId_key astra
+4133; 1259 17966 INDEX public Coupon_code_key astra
+3951; 1259 17898 INDEX public CourseModule_courseId_position_key astra
+3947; 1259 17897 INDEX public Course_categoryId_status_idx astra
+3950; 1259 17896 INDEX public Course_slug_key astra
+4155; 1259 17974 INDEX public DeviceToken_token_key astra
+3934; 1259 17891 INDEX public DiagnosticAnswer_attemptId_questionId_key astra
+3929; 1259 17889 INDEX public DiagnosticOption_questionId_position_key astra
+3930; 1259 17888 INDEX public DiagnosticOption_questionId_value_key astra
+3925; 1259 17886 INDEX public DiagnosticQuestion_surveyId_code_key astra
+3926; 1259 17887 INDEX public DiagnosticQuestion_surveyId_position_key astra
+3937; 1259 17892 INDEX public DiagnosticReport_attemptId_key astra
+3933; 1259 17890 INDEX public DiagnosticSurveyAttempt_userId_startedAt_idx astra
+3920; 1259 17885 INDEX public DiagnosticSurvey_code_version_key astra
+3905; 1259 17878 INDEX public EmailVerificationToken_tokenHash_key astra
+3906; 1259 17879 INDEX public EmailVerificationToken_userId_expiresAt_idx astra
+3961; 1259 17901 INDEX public Enrollment_userId_courseId_key astra
+3962; 1259 17900 INDEX public Enrollment_userId_status_idx astra
+4131; 1259 17965 INDEX public Entitlement_sourceType_sourceId_idx astra
+4132; 1259 17964 INDEX public Entitlement_userId_status_expiresAt_idx astra
+4098; 1259 17951 INDEX public GitHubProfileAnalysis_userId_createdAt_idx astra
+4143; 1259 17971 INDEX public InstitutionMember_institutionId_role_idx astra
+4146; 1259 17970 INDEX public InstitutionMember_userId_key astra
+4140; 1259 17969 INDEX public Institution_code_key astra
+4038; 1259 17931 INDEX public LearningActivity_userId_occurredAt_idx astra
+3942; 1259 17893 INDEX public LearningGoal_userId_isCompleted_idx astra
+4005; 1259 17920 INDEX public LearningPathCourse_learningPathId_courseId_key astra
+4006; 1259 17921 INDEX public LearningPathCourse_learningPathId_position_key astra
+4004; 1259 17919 INDEX public LearningPath_slug_key astra
+4014; 1259 17923 INDEX public LearningRecommendation_userId_status_createdAt_idx astra
+3965; 1259 17902 INDEX public LessonProgress_userId_courseId_completedAt_idx astra
+3966; 1259 17903 INDEX public LessonProgress_userId_lessonId_key astra
+3954; 1259 17899 INDEX public Lesson_moduleId_position_key astra
+4095; 1259 17950 INDEX public LinkedInAnalysis_userId_createdAt_idx astra
+4172; 1259 17981 INDEX public MediaFile_objectKey_key astra
+4175; 1259 17982 INDEX public MediaFile_userId_createdAt_idx astra
+4150; 1259 17973 INDEX public NotificationDelivery_notificationId_channel_key astra
+4149; 1259 17972 INDEX public Notification_userId_readAt_createdAt_idx astra
+3909; 1259 17880 INDEX public PasswordResetToken_tokenHash_key astra
+3910; 1259 17881 INDEX public PasswordResetToken_userId_expiresAt_idx astra
+4121; 1259 17960 INDEX public PaymentWebhookEvent_provider_eventId_key astra
+4116; 1259 17957 INDEX public Payment_providerOrderId_key astra
+4117; 1259 17958 INDEX public Payment_providerPaymentId_key astra
+4118; 1259 17959 INDEX public Payment_userId_status_createdAt_idx astra
+4084; 1259 17948 INDEX public PortfolioProject_portfolioId_position_key astra
+4085; 1259 17947 INDEX public PortfolioProject_portfolioId_projectId_key astra
+4080; 1259 17946 INDEX public Portfolio_slug_key astra
+4081; 1259 17945 INDEX public Portfolio_userId_key astra
+4104; 1259 17953 INDEX public ProductCourse_productId_courseId_key astra
+4101; 1259 17952 INDEX public Product_slug_key astra
+4088; 1259 17949 INDEX public ProfessionalProfile_userId_key astra
+4075; 1259 17944 INDEX public ProjectAnalysisFinding_analysisId_severity_idx astra
+4074; 1259 17943 INDEX public ProjectAnalysis_submissionId_createdAt_idx astra
+4071; 1259 17942 INDEX public ProjectEvaluation_submissionId_evaluatedAt_idx astra
+4068; 1259 17941 INDEX public ProjectSubmission_userId_projectId_status_idx astra
+4065; 1259 17940 INDEX public Project_slug_key astra
+4113; 1259 17956 INDEX public PurchaseItem_purchaseId_idx astra
+4110; 1259 17955 INDEX public Purchase_userId_status_createdAt_idx astra
+3975; 1259 17908 INDEX public QuestionBankCategory_name_key astra
+3984; 1259 17912 INDEX public QuestionOption_questionId_position_key astra
+3985; 1259 17911 INDEX public QuestionOption_questionId_value_key astra
+3978; 1259 17910 INDEX public Question_assessmentId_position_key astra
+3981; 1259 17909 INDEX public Question_topicTag_difficulty_idx astra
+4167; 1259 17978 INDEX public ReferralReward_referralId_key astra
+4164; 1259 17977 INDEX public Referral_refereeId_key astra
+3901; 1259 17876 INDEX public RefreshToken_tokenHash_key astra
+3902; 1259 17877 INDEX public RefreshToken_userId_expiresAt_idx astra
+4122; 1259 17962 INDEX public Refund_paymentId_status_idx astra
+4125; 1259 17961 INDEX public Refund_providerRefundId_key astra
+4017; 1259 17924 INDEX public RevisionItem_userId_nextReviewAt_idx astra
+4000; 1259 17918 INDEX public SkillMasteryHistory_skillMasteryId_recordedAt_idx astra
+4001; 1259 17917 INDEX public SkillMasteryHistory_userId_skillCode_recordedAt_idx astra
+3997; 1259 17916 INDEX public SkillMastery_userId_skillCode_key astra
+3989; 1259 17914 INDEX public StudentAnswer_attemptId_questionId_key astra
+3919; 1259 17884 INDEX public StudentIntelligence_userId_key astra
+3916; 1259 17883 INDEX public StudentProfile_userId_key astra
+4105; 1259 17954 INDEX public SubscriptionPlan_code_key astra
+4128; 1259 17963 INDEX public Subscription_userId_status_endsAt_idx astra
+4161; 1259 17976 INDEX public SupportMessage_ticketId_createdAt_idx astra
+4158; 1259 17975 INDEX public SupportTicket_userId_status_createdAt_idx astra
+4030; 1259 17929 INDEX public UserBadge_userId_badgeId_key astra
+4035; 1259 17930 INDEX public UserChallenge_userId_challengeId_key astra
+3913; 1259 17882 INDEX public UserConsent_userId_consentType_idx astra
+4041; 1259 17932 INDEX public UserDailyActivity_userId_activityDate_key astra
+4020; 1259 17925 INDEX public UserGamification_userId_key astra
+4011; 1259 17922 INDEX public UserLearningPath_userId_learningPathId_key astra
+4044; 1259 17933 INDEX public UserStatisticsSnapshot_userId_snapshotAt_idx astra
+3892; 1259 17875 INDEX public User_createdAt_idx astra
+3893; 1259 17871 INDEX public User_email_key astra
+3896; 1259 17873 INDEX public User_referralCode_key astra
+3897; 1259 17874 INDEX public User_role_status_idx astra
+3898; 1259 17872 INDEX public User_username_key astra
+4021; 1259 17926 INDEX public XpTransaction_idempotencyKey_key astra
+4024; 1259 17927 INDEX public XpTransaction_userId_createdAt_idx astra
+4231; 2606 18263 FK CONSTRAINT public AiConversation AiConversation_courseId_fkey astra
+4232; 2606 18258 FK CONSTRAINT public AiConversation AiConversation_userId_fkey astra
+4233; 2606 18268 FK CONSTRAINT public AiMessage AiMessage_conversationId_fkey astra
+4235; 2606 18278 FK CONSTRAINT public AiRecommendation AiRecommendation_userId_fkey astra
+4234; 2606 18273 FK CONSTRAINT public AiUsageLog AiUsageLog_userId_fkey astra
+4207; 2606 18143 FK CONSTRAINT public AssessmentAttempt AssessmentAttempt_assessmentId_fkey astra
+4208; 2606 18138 FK CONSTRAINT public AssessmentAttempt AssessmentAttempt_userId_fkey astra
+4212; 2606 18163 FK CONSTRAINT public AssessmentResult AssessmentResult_attemptId_fkey astra
+4203; 2606 18118 FK CONSTRAINT public Assessment Assessment_courseId_fkey astra
+4275; 2606 18478 FK CONSTRAINT public AuditLog AuditLog_actorId_fkey astra
+4201; 2606 18113 FK CONSTRAINT public Certificate Certificate_courseId_fkey astra
+4202; 2606 18108 FK CONSTRAINT public Certificate Certificate_userId_fkey astra
+4263; 2606 18418 FK CONSTRAINT public CouponRedemption CouponRedemption_couponId_fkey astra
+4264; 2606 18423 FK CONSTRAINT public CouponRedemption CouponRedemption_purchaseId_fkey astra
+4193; 2606 18068 FK CONSTRAINT public CourseModule CourseModule_courseId_fkey astra
+4192; 2606 18063 FK CONSTRAINT public Course Course_categoryId_fkey astra
+4269; 2606 18448 FK CONSTRAINT public DeviceToken DeviceToken_userId_fkey astra
+4186; 2606 18033 FK CONSTRAINT public DiagnosticAnswer DiagnosticAnswer_attemptId_fkey astra
+4187; 2606 18043 FK CONSTRAINT public DiagnosticAnswer DiagnosticAnswer_optionId_fkey astra
+4188; 2606 18038 FK CONSTRAINT public DiagnosticAnswer DiagnosticAnswer_questionId_fkey astra
+4183; 2606 18018 FK CONSTRAINT public DiagnosticOption DiagnosticOption_questionId_fkey astra
+4182; 2606 18013 FK CONSTRAINT public DiagnosticQuestion DiagnosticQuestion_surveyId_fkey astra
+4189; 2606 18048 FK CONSTRAINT public DiagnosticReport DiagnosticReport_attemptId_fkey astra
+4190; 2606 18053 FK CONSTRAINT public DiagnosticReport DiagnosticReport_intelligenceId_fkey astra
+4184; 2606 18028 FK CONSTRAINT public DiagnosticSurveyAttempt DiagnosticSurveyAttempt_surveyId_fkey astra
+4185; 2606 18023 FK CONSTRAINT public DiagnosticSurveyAttempt DiagnosticSurveyAttempt_userId_fkey astra
+4177; 2606 17988 FK CONSTRAINT public EmailVerificationToken EmailVerificationToken_userId_fkey astra
+4196; 2606 18088 FK CONSTRAINT public Enrollment Enrollment_courseId_fkey astra
+4197; 2606 18083 FK CONSTRAINT public Enrollment Enrollment_userId_fkey astra
+4260; 2606 18408 FK CONSTRAINT public Entitlement Entitlement_purchaseItemId_fkey astra
+4261; 2606 18413 FK CONSTRAINT public Entitlement Entitlement_subscriptionId_fkey astra
+4262; 2606 18403 FK CONSTRAINT public Entitlement Entitlement_userId_fkey astra
+4249; 2606 18348 FK CONSTRAINT public GitHubProfileAnalysis GitHubProfileAnalysis_userId_fkey astra
+4265; 2606 18428 FK CONSTRAINT public InstitutionMember InstitutionMember_institutionId_fkey astra
+4266; 2606 18433 FK CONSTRAINT public InstitutionMember InstitutionMember_userId_fkey astra
+4228; 2606 18243 FK CONSTRAINT public LearningActivity LearningActivity_userId_fkey astra
+4191; 2606 18058 FK CONSTRAINT public LearningGoal LearningGoal_userId_fkey astra
+4216; 2606 18188 FK CONSTRAINT public LearningPathCourse LearningPathCourse_courseId_fkey astra
+4217; 2606 18183 FK CONSTRAINT public LearningPathCourse LearningPathCourse_learningPathId_fkey astra
+4220; 2606 18203 FK CONSTRAINT public LearningRecommendation LearningRecommendation_userId_fkey astra
+4195; 2606 18078 FK CONSTRAINT public LearningResource LearningResource_lessonId_fkey astra
+4198; 2606 18103 FK CONSTRAINT public LessonProgress LessonProgress_courseId_fkey astra
+4199; 2606 18098 FK CONSTRAINT public LessonProgress LessonProgress_lessonId_fkey astra
+4200; 2606 18093 FK CONSTRAINT public LessonProgress LessonProgress_userId_fkey astra
+4194; 2606 18073 FK CONSTRAINT public Lesson Lesson_moduleId_fkey astra
+4248; 2606 18343 FK CONSTRAINT public LinkedInAnalysis LinkedInAnalysis_userId_fkey astra
+4276; 2606 18483 FK CONSTRAINT public MediaFile MediaFile_userId_fkey astra
+4268; 2606 18443 FK CONSTRAINT public NotificationDelivery NotificationDelivery_notificationId_fkey astra
+4267; 2606 18438 FK CONSTRAINT public Notification Notification_userId_fkey astra
+4178; 2606 17993 FK CONSTRAINT public PasswordResetToken PasswordResetToken_userId_fkey astra
+4255; 2606 18383 FK CONSTRAINT public Payment Payment_purchaseId_fkey astra
+4256; 2606 18378 FK CONSTRAINT public Payment Payment_userId_fkey astra
+4242; 2606 18313 FK CONSTRAINT public PortfolioProject PortfolioProject_portfolioId_fkey astra
+4243; 2606 18318 FK CONSTRAINT public PortfolioProject PortfolioProject_projectId_fkey astra
+4241; 2606 18308 FK CONSTRAINT public Portfolio Portfolio_userId_fkey astra
+4250; 2606 18358 FK CONSTRAINT public ProductCourse ProductCourse_courseId_fkey astra
+4251; 2606 18353 FK CONSTRAINT public ProductCourse ProductCourse_productId_fkey astra
+4244; 2606 18323 FK CONSTRAINT public ProfessionalProfile ProfessionalProfile_userId_fkey astra
+4240; 2606 18303 FK CONSTRAINT public ProjectAnalysisFinding ProjectAnalysisFinding_analysisId_fkey astra
+4239; 2606 18298 FK CONSTRAINT public ProjectAnalysis ProjectAnalysis_submissionId_fkey astra
+4238; 2606 18293 FK CONSTRAINT public ProjectEvaluation ProjectEvaluation_submissionId_fkey astra
+4236; 2606 18288 FK CONSTRAINT public ProjectSubmission ProjectSubmission_projectId_fkey astra
+4237; 2606 18283 FK CONSTRAINT public ProjectSubmission ProjectSubmission_userId_fkey astra
+4253; 2606 18373 FK CONSTRAINT public PurchaseItem PurchaseItem_productId_fkey astra
+4254; 2606 18368 FK CONSTRAINT public PurchaseItem PurchaseItem_purchaseId_fkey astra
+4252; 2606 18363 FK CONSTRAINT public Purchase Purchase_userId_fkey astra
+4206; 2606 18133 FK CONSTRAINT public QuestionOption QuestionOption_questionId_fkey astra
+4204; 2606 18123 FK CONSTRAINT public Question Question_assessmentId_fkey astra
+4205; 2606 18128 FK CONSTRAINT public Question Question_bankCategoryId_fkey astra
+4274; 2606 18473 FK CONSTRAINT public ReferralReward ReferralReward_referralId_fkey astra
+4272; 2606 18468 FK CONSTRAINT public Referral Referral_refereeId_fkey astra
+4273; 2606 18463 FK CONSTRAINT public Referral Referral_referrerId_fkey astra
+4176; 2606 17983 FK CONSTRAINT public RefreshToken RefreshToken_userId_fkey astra
+4257; 2606 18388 FK CONSTRAINT public Refund Refund_paymentId_fkey astra
+4246; 2606 18338 FK CONSTRAINT public ResumeAnalysis ResumeAnalysis_resumeId_fkey astra
+4247; 2606 18333 FK CONSTRAINT public ResumeAnalysis ResumeAnalysis_userId_fkey astra
+4245; 2606 18328 FK CONSTRAINT public Resume Resume_userId_fkey astra
+4221; 2606 18208 FK CONSTRAINT public RevisionItem RevisionItem_userId_fkey astra
+4214; 2606 18178 FK CONSTRAINT public SkillMasteryHistory SkillMasteryHistory_skillMasteryId_fkey astra
+4215; 2606 18173 FK CONSTRAINT public SkillMasteryHistory SkillMasteryHistory_userId_fkey astra
+4213; 2606 18168 FK CONSTRAINT public SkillMastery SkillMastery_userId_fkey astra
+4209; 2606 18148 FK CONSTRAINT public StudentAnswer StudentAnswer_attemptId_fkey astra
+4210; 2606 18153 FK CONSTRAINT public StudentAnswer StudentAnswer_questionId_fkey astra
+4211; 2606 18158 FK CONSTRAINT public StudentAnswer StudentAnswer_selectedOptionId_fkey astra
+4181; 2606 18008 FK CONSTRAINT public StudentIntelligence StudentIntelligence_userId_fkey astra
+4180; 2606 18003 FK CONSTRAINT public StudentProfile StudentProfile_userId_fkey astra
+4258; 2606 18398 FK CONSTRAINT public Subscription Subscription_planId_fkey astra
+4259; 2606 18393 FK CONSTRAINT public Subscription Subscription_userId_fkey astra
+4271; 2606 18458 FK CONSTRAINT public SupportMessage SupportMessage_ticketId_fkey astra
+4270; 2606 18453 FK CONSTRAINT public SupportTicket SupportTicket_userId_fkey astra
+4224; 2606 18228 FK CONSTRAINT public UserBadge UserBadge_badgeId_fkey astra
+4225; 2606 18223 FK CONSTRAINT public UserBadge UserBadge_userId_fkey astra
+4226; 2606 18238 FK CONSTRAINT public UserChallenge UserChallenge_challengeId_fkey astra
+4227; 2606 18233 FK CONSTRAINT public UserChallenge UserChallenge_userId_fkey astra
+4179; 2606 17998 FK CONSTRAINT public UserConsent UserConsent_userId_fkey astra
+4229; 2606 18248 FK CONSTRAINT public UserDailyActivity UserDailyActivity_userId_fkey astra
+4222; 2606 18213 FK CONSTRAINT public UserGamification UserGamification_userId_fkey astra
+4218; 2606 18198 FK CONSTRAINT public UserLearningPath UserLearningPath_learningPathId_fkey astra
+4219; 2606 18193 FK CONSTRAINT public UserLearningPath UserLearningPath_userId_fkey astra
+4230; 2606 18253 FK CONSTRAINT public UserStatisticsSnapshot UserStatisticsSnapshot_userId_fkey astra
+4223; 2606 18218 FK CONSTRAINT public XpTransaction XpTransaction_userId_fkey astra

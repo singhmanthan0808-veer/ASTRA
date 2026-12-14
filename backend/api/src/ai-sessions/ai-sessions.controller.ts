@@ -48,7 +48,7 @@ export class AiSessionsController {
   }
 
   @Post('conversations/:conversationId/messages')
-  @ApiOperation({ summary: 'Append a user message to an AI conversation' })
+  @ApiOperation({ summary: 'Send a user message and receive an AI-generated response' })
   appendMessage(
     @Req() req: any,
     @Param('conversationId', ParseUUIDPipe) conversationId: string,
